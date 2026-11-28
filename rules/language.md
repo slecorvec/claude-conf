@@ -1,6 +1,6 @@
 # Language
 
-- **Conversation with the owner: same of the user in the session.**
+- **Conversation with the owner: the language the user writes in.**
 - **Everything written into a repository: English** — docs, READMEs, code comments,
   commit messages, PR titles and descriptions, agent config (`.claude/`, `CLAUDE.md`).
 - **Exception = declared in the file's header.** A Markdown file whose first line is
