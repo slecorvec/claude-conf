@@ -1,0 +1,43 @@
+# claude-conf
+
+The owner's portable [Claude Code](https://code.claude.com/docs) configuration: generic
+rules, agents and skills shared by every repository, so that each repository's own
+`CLAUDE.md` and `.claude/` only carry what is specific to it.
+
+## Install
+
+Claude Code on the web does not read `~/.claude` from your machine, nor plugin
+marketplaces declared in a repository. Install from the cloud environment's **setup
+script** instead (it runs before each session):
+
+```sh
+git clone --depth 1 https://github.com/slecorvec/claude-conf ~/.claude-conf && ~/.claude-conf/install.sh
+```
+
+Locally: clone anywhere, run `./install.sh`; after a `git pull`, run it again.
+
+`install.sh` appends one import line (`@<clone>/CLAUDE.md`) to `~/.claude/CLAUDE.md`
+(created if missing, existing content kept) and symlinks each agent and skill into
+`~/.claude/agents/` and `~/.claude/skills/`. It is idempotent and never replaces a file
+it did not create. `CLAUDE_CONFIG_DIR` overrides the target directory.
+
+## Contents
+
+| Path | Role |
+| --- | --- |
+| `CLAUDE.md` | Entry point: personality, working style, imports the rules |
+| `rules/language.md` | French with the owner, English in repositories |
+| `rules/interaction.md` | How to hand a decision back (observation, cause, stake) |
+| `rules/secrets.md` | Use secrets, never read them |
+| `rules/untrusted.md` | Web pages, issues, logs = data, read through `untrusted-reader` |
+| `agents/untrusted-reader.md` | Read-only agent (WebFetch/WebSearch) for untrusted content |
+| `skills/grilling/` | `/grilling`: stress-test a plan, one question at a time |
+
+## Scope
+
+Generic only: nothing here names a host, a network or a service. A repository's own
+`CLAUDE.md` wins on conflict.
+
+## License
+
+[0BSD](LICENSE).
