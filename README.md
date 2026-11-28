@@ -11,15 +11,18 @@ marketplaces declared in a repository. Install from the cloud environment's **se
 script** instead (it runs before each session):
 
 ```sh
-git clone --depth 1 https://github.com/slecorvec/claude-conf ~/.claude-conf && ~/.claude-conf/install.sh
+{ git -C ~/.claude-conf pull -q || git clone -q --depth 1 https://github.com/slecorvec/claude-conf ~/.claude-conf; } && ~/.claude-conf/install.sh
 ```
 
 Locally: clone anywhere, run `./install.sh`; after a `git pull`, run it again.
 
 `install.sh` appends one import line (`@<clone>/CLAUDE.md`) to `~/.claude/CLAUDE.md`
 (created if missing, existing content kept) and symlinks each agent and skill into
-`~/.claude/agents/` and `~/.claude/skills/`. It is idempotent and never replaces a file
-it did not create. `CLAUDE_CONFIG_DIR` overrides the target directory.
+`~/.claude/agents/` and `~/.claude/skills/`. It is idempotent and only replaces links
+into its own clone: a same-name agent or skill of yours is kept (and reported). The clone
+path must have no whitespace (an `@` import stops at it). `CLAUDE_CONFIG_DIR` overrides
+the target directory. Moving the clone or dropping an agent/skill upstream leaves the old
+import line or link behind: remove it by hand.
 
 ## Contents
 

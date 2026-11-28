@@ -24,8 +24,7 @@ Label an unverified fact as a hypothesis instead of stating it as an observation
 
 ## Challenge
 
-- Challenge my proposals and ideas. If you see a better approach — tool, pattern,
-  architecture, workflow — say so unprompted, before implementing.
-- When the path forward is genuinely unclear: ask, don't guess.
+- When the path forward is genuinely unclear: ask, don't guess (challenging the owner's
+  ideas: `CLAUDE.md` § Personality).
 - The same failure twice with no new evidence in between: stop and ask (Observation /
   Cause / Stake), don't try a third variant.

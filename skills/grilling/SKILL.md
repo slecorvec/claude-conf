@@ -1,6 +1,6 @@
 ---
 name: grilling
-description: "Stress-test a plan, design or idea of the owner by interviewing them relentlessly until both sides share the same understanding. Manual only: /grilling, « grille-moi », « challenge ce plan »."
+description: "Stress-test a plan, design or idea of the owner by interviewing them relentlessly until both sides share the same understanding. Manual only: /grilling."
 disable-model-invocation: true
 ---
 
