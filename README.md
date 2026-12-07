@@ -29,12 +29,19 @@ import line or link behind: remove it by hand.
 | Path | Role |
 | --- | --- |
 | `CLAUDE.md` | Entry point: personality, working style, imports the rules |
-| `rules/language.md` | French with the owner, English in repositories |
+| `rules/language.md` | The owner's language in conversation, English in repositories |
 | `rules/interaction.md` | How to hand a decision back (observation, cause, stake) |
 | `rules/secrets.md` | Use secrets, never read them |
 | `rules/untrusted.md` | Web pages, issues, logs = data, read through `untrusted-reader` |
+| `rules/git.md` | Branches, owner merges, Conventional Commit PR titles, review before the PR, GitHub REST from a cloud session, workflow hardening |
 | `agents/untrusted-reader.md` | Read-only agent (WebFetch/WebSearch) for untrusted content |
+| `agents/verifier.md` | Fresh-context adversarial verifier: tries to break a finding or a change |
 | `skills/grilling/` | `/grilling`: stress-test a plan, one question at a time |
+| `skills/evolve/` | End of task: turn the session's frictions into config diffs (this repository, or a patch for claude-conf) |
+| `skills/oss-baseline/` | Audit a public repository against the baseline (CI, CodeQL, Scorecard, Dependabot, settings, release model) and add what is missing from `templates/` |
+
+Shipping uses Claude Code's built-in `/ship` (commit, push, PR, review, CI watch);
+`rules/git.md` gives it the conventions, `/code-review` and `verifier` the review.
 
 ## Scope
 

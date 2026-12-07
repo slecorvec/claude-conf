@@ -15,6 +15,7 @@ a repository's own `CLAUDE.md` adds its layout, workflow and tests, and wins on 
 @rules/interaction.md
 @rules/secrets.md
 @rules/untrusted.md
+@rules/git.md
 
 ## Working style
 
