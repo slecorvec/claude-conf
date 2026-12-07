@@ -1,0 +1,12 @@
+# MegaLinter (documentation flavor). Deterministic set: only the linters below run,
+# whatever the flavor adds later.
+ENABLE_LINTERS:
+  - ACTION_ACTIONLINT
+  - BASH_SHELLCHECK
+  - MARKDOWN_MARKDOWNLINT
+VALIDATE_ALL_CODEBASE: true
+APPLY_FIXES: none
+SHOW_ELAPSED_TIME: true
+FILEIO_REPORTER: false
+PRINT_ALPACA: false
+FILTER_REGEX_EXCLUDE: (megalinter-reports/)
