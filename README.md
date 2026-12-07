@@ -39,6 +39,7 @@ import line or link behind: remove it by hand.
 | `skills/grilling/` | `/grilling`: stress-test a plan, one question at a time |
 | `skills/evolve/` | End of task: turn the session's frictions into config diffs (this repository, or a patch for claude-conf) |
 | `skills/oss-baseline/` | Audit a public repository against the baseline (CI, CodeQL, Scorecard, Dependabot, settings, release model) and add what is missing from `templates/` |
+| `test/install.sh` | Tests `install.sh` in a throwaway directory (CI job `Install`): `sh test/install.sh` |
 
 Shipping uses Claude Code's built-in `/ship` (commit, push, PR, review, CI watch);
 `rules/git.md` gives it the conventions, `/code-review` and `verifier` the review.
