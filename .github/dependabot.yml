@@ -1,0 +1,13 @@
+version: 2
+# Keeps the SHA-pinned actions current. Cooldown: a release is proposed only 3 days
+# after it is published, so a hijacked release is usually pulled before it lands here.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
