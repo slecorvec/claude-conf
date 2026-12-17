@@ -1,0 +1,98 @@
+{
+  "_doc": "Every coefficient used by scripts/maison.py. Percentages are fractions (0.05 = +5 %). Edit here, never in the script; record the source and date in _sources. Values marked 'judgment' have no quantified French source yet: override per case with other_pct when the listing justifies it.",
+  "_sources": {
+    "dpe_pct": "Notaires de France, valeur verte study published Dec 2025 on 2024 house sales vs class D: A +17 %, F -18 %, G -25 % (regional spread G -14 to -32 %). B, C, E interpolated (judgment). Read via jechange.fr 2026-12-14.",
+    "features.piscine": "Meilleurs Agents via pretto.fr (updated 2026-08-03): +16 % average (12.7 to 17.5 %); a more recent Meilleurtaux figure says +7.6 %. Conservative +8 % kept.",
+    "features.garage": "Trend Immo 7-10 % (search snippet, unconfirmed): +5 % kept (judgment).",
+    "features.vue": "PAP 5-10 % (search snippet, unconfirmed): +5 % kept (judgment).",
+    "features.sous_sol, plain_pied, mitoyennete, nuisance": "judgment, no French study found 2026-12-14.",
+    "features (all)": "Comps are assumed NOT to have the feature: DVF does not say whether a comp has a garage, pool or basement. Where most local houses have one (garages in peri-urban/rural areas), the bonus overstates the value: drop it via the feature value false and say so.",
+    "condition.pct (neuf, refait), notary.debours_flat, renovation_check_min_works": "judgment.",
+    "land_value_ratio": "judgment: marginal value of one extra m² of land as a share of the local median €/m² of living area (a garden m² is worth far less than a building plot m²). Override with land_value_m2 when local plot prices are known.",
+    "condition.works_eur_m2": "quelleenergie.fr 2026: light renovation 250-750 €/m², intermediate 800-1,400, heavy 1,500-2,500. Low end of each band kept: DVF comps are average-condition houses, so the works only need to reach that level, not new. Deduction capped at works_cap_ratio of the value (judgment).",
+    "negotiation": "SeLoger-Meilleurs Agents barometer 2026-12-01: average margin 4.6 % (all types); houses to renovate around 10 % (Laforêt Q3 2026, snippet).",
+    "notary.dmto": "First-time buyers of a main home may be exempt from the 2025 +0.5 point (à vérifier): then pass the pre-increase rate. calcunet.fr 2026-10-31: 6.3185 % total DMTO where the département raised its rate to 5 % (deeds 2025-04-01 to 2028-03-31, most départements), 5.8066 % at 4.5 %, 5.0901 % at 3.8 % (Indre). Check the département on impots.gouv.fr (DGFiP DMTO table).",
+    "notary.emoluments_brackets": "Regulated sliding scale (Code de commerce art. A444-91) from memory, to verify against the current arrêté.",
+    "tiers, adjust, trend, land_value_ratio, score": "Method adapted from zubair-trabzada/ai-realestate-claude (MIT, realestate-comps): ideal/acceptable bands, 3/2/1 tier weights, per-adjustment cap, three-method average, price bands, confidence levels, 0-100 score with A+..F grades. Departures (judgment): recency measured from the newest DVF sale (DVF is published ~6 months late, by half-year) with 12/24/36-month bands; distances by context; surface ±15/25/40 % and land ±30/60/150 % because DVF only records area and land (no year built, condition or bathrooms) and French house markets are thinner than US subdivisions; single cap 15 % and a GROSS cap of 30 % that halves the weight instead of excluding, so thin rural markets keep enough comps; rooms used for ranking only (correlated with surface, which carries the adjustment).",
+    "agency_fee_default": "Judgment: listings are usually priced fees included (FAI) at 4-6 % of the net seller price; DVF records the net price. Pass agency_fee or asking_includes_agency_fee=false when known."
+  },
+  "tiers": {
+    "months": [12, 24, 36],
+    "surface_ratio": [0.15, 0.25, 0.40],
+    "land_ratio": [0.30, 0.60, 1.50],
+    "km": {"urbain": [0.5, 1.0, 2.0], "periurbain": [1.5, 3.0, 6.0], "rural": [3.0, 8.0, 15.0]}
+  },
+  "tier_weight": [3, 2, 1],
+  "years_back": 4,
+  "cache_days": 30,
+  "geocode_min_score": 0.7,
+  "rooms_scale": 3,
+  "agency_fee_default": 0.05,
+  "renovation_check_min_works": 0.05,
+  "min_comps": 5,
+  "max_comps": 15,
+  "outlier_factor": 2.5,
+  "trend": {"min_sales_per_year": 10, "clamp_per_year": 0.08},
+  "land_value_ratio": {"urbain": 0.05, "periurbain": 0.03, "rural": 0.015},
+  "adjust": {
+    "surface_marginal_factor": 0.6,
+    "land_cap_m2": 1500,
+    "land_smoothing_m2": 100,
+    "single_cap": 0.15,
+    "gross_cap": 0.30,
+    "subject_pct_cap": 0.35,
+    "works_cap_ratio": 0.5
+  },
+  "dpe_pct": {"A": 0.17, "B": 0.11, "C": 0.05, "D": 0.0, "E": -0.07, "F": -0.18, "G": -0.25},
+  "condition": {
+    "neuf": {"pct": 0.10},
+    "refait": {"pct": 0.05},
+    "habitable": {"pct": 0.0},
+    "rafraichir": {"works_eur_m2": 300},
+    "renover": {"works_eur_m2": 800},
+    "renover_lourd": {"works_eur_m2": 1500, "works_include_energy": true}
+  },
+  "features": {
+    "piscine": {"pct": 0.08},
+    "garage": {"pct": 0.05},
+    "sous_sol": {"pct": 0.03},
+    "plain_pied": {"pct": 0.03},
+    "vue": {"pct": 0.05},
+    "mitoyennete": {"aucune": 0.0, "un_cote": -0.05, "deux_cotes": -0.10},
+    "nuisance": {"aucune": 0.0, "moderee": -0.05, "forte": -0.12}
+  },
+  "price_bands": [
+    {"above": 0.10, "label": "nettement surévalué"},
+    {"above": 0.05, "label": "surévalué"},
+    {"above": 0.02, "label": "légèrement surévalué"},
+    {"above": -0.02, "label": "prix cohérent"},
+    {"above": -0.05, "label": "légèrement sous le marché"},
+    {"above": -0.10, "label": "sous le marché"},
+    {"above": -1e9, "label": "nettement sous le marché (chercher le vice)"}
+  ],
+  "negotiation": {"usual_margin": 0.05, "opening_below_value": 0.05},
+  "notary": {
+    "dmto_default": 0.063185,
+    "emoluments_brackets": [[6500, 0.0387], [17000, 0.01596], [60000, 0.01064], [null, 0.00799]],
+    "vat": 0.20,
+    "csi_rate": 0.001,
+    "csi_min": 15,
+    "debours_flat": 1200
+  },
+  "score": {
+    "max": {"prix": 30, "fiabilite": 10, "travaux": 20, "energie": 15, "risques": 25},
+    "price": [[0.10, 3], [0.05, 9], [0.02, 15], [-0.02, 20], [-0.05, 24], [-0.10, 27], [-1e9, 20]],
+    "confidence": {"haute": 10, "moyenne": 6, "faible": 2},
+    "works_ratio": [[0.0, 20], [0.05, 16], [0.15, 11], [0.30, 6], [1e9, 2]],
+    "dpe": {"A": 15, "B": 14, "C": 12, "D": 10, "E": 7, "F": 3, "G": 0},
+    "risks": {"max": 25, "penalty": {"critique": 15, "eleve": 8, "moyen": 4, "faible": 1}},
+    "grades": [
+      {"min": 85, "grade": "A+", "verdict": "achat recommandé"},
+      {"min": 70, "grade": "A", "verdict": "bon dossier"},
+      {"min": 55, "grade": "B", "verdict": "à négocier"},
+      {"min": 40, "grade": "C", "verdict": "prudence"},
+      {"min": 25, "grade": "D", "verdict": "déconseillé"},
+      {"min": 0, "grade": "F", "verdict": "à éviter"}
+    ]
+  }
+}
