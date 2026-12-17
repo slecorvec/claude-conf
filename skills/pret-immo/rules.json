@@ -1,0 +1,160 @@
+{
+  "_doc": "French mortgage rules used by pret.py. One entry per rule: value, status, reference, source_url actually read, quote (verbatim from source_url, empty when none was read), verified_on, optional valid_until / max_age_days / note. Status: verified = official page read, quote states the value; secondary = non-official page read; derived = computed from a verified quote, the value itself is not quoted; unverified = search snippet only; memory = no source read. Update procedure: SKILL.md §4.",
+  "default_max_age_days": 365,
+  "rules": {
+    "hcsf_taux_effort_max": {
+      "value": 0.35,
+      "status": "unverified",
+      "reference": "HCSF décision D-HCSF-2021-7 of 29/09/2021 (amended by D-HCSF-2023-2)",
+      "source_url": "https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "note": "Page 403 on 2026-12-14. Search snippets only: 35 % cap, insurance included, income = net before tax."
+    },
+    "hcsf_duree_max_ans": {
+      "value": 25,
+      "status": "unverified",
+      "reference": "HCSF décision D-HCSF-2021-7",
+      "source_url": "https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "note": "Page 403 on 2026-12-14. Search snippets only: 25-year maximum maturity."
+    },
+    "hcsf_differe_max_ans": {
+      "value": 2,
+      "status": "unverified",
+      "reference": "HCSF décision D-HCSF-2021-7",
+      "source_url": "https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "note": "Page 403 on 2026-12-14. Search snippets only: up to 27 years with a deferral, new-build or works only."
+    },
+    "taux_usure": {
+      "value": {
+        "moins_10_ans": 4.09,
+        "10_20_ans": 4.68,
+        "20_ans_et_plus": 5.4,
+        "taux_variable": 5.52,
+        "pret_relais": 6.49
+      },
+      "period": "T4 2026",
+      "status": "verified",
+      "reference": "Avis du 25 septembre 2026 relatif à l'application des articles L314-6 du code de la consommation (JORFTEXT000054903528)",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A17054",
+      "quote": "4,09 % pour les prêts à taux fixe d’une durée inférieure à 10 ans ; 4,68 % pour les prêts à taux fixe d’une durée comprise entre 10 ans et moins de 20 ans ; 5,4 % pour les prêts à taux fixe de 20 ans et plus ; 5,52 % pour les prêts à taux variable ; 6,49 % pour les prêts-relais.",
+      "verified_on": "2026-12-14",
+      "valid_until": "2026-12-31",
+      "max_age_days": 92,
+      "note": "Published 2026-09-30, applies from 2026-10-01. Revised every quarter by the Banque de France (https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4)."
+    },
+    "dmto_taux_departemental_standard": {
+      "value": 4.5,
+      "status": "derived",
+      "reference": "CGI art. 1594 D (base ceiling); exemption from the 2025 increase: loi n° 2025-127 du 14 février 2025",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18183",
+      "quote": "relever le plafond des DMTO de 0,5 point (soit 5 % du prix de vente) [...] cette hausse ne s'applique pas aux primo-accédants",
+      "verified_on": "2026-12-14",
+      "note": "Rate kept for first-time buyers: no main home owned in the last two years, the property becomes the main home. 4.50 = 5 % minus 0.5 point, both read in the quote."
+    },
+    "dmto_taux_departemental_max": {
+      "value": 5.0,
+      "status": "verified",
+      "reference": "Loi n° 2025-127 du 14 février 2025 de finances pour 2025",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/actualites/A18183",
+      "quote": "relever le plafond des DMTO de 0,5 point (soit 5 % du prix de vente) [...] et ce jusqu'au 30 avril 2028",
+      "verified_on": "2026-12-14",
+      "valid_until": "2028-04-30",
+      "table_url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/3_partenaire/notaires/dmto/dmto_2026-05.pdf",
+      "note": "Optional per département: the actual rate is in the DGFiP table (table_url, a PDF that cannot be read automatically). The page was published 2025-04-02 and is flagged as possibly outdated."
+    },
+    "dmto_taxe_communale": {
+      "value": 1.2,
+      "status": "verified",
+      "reference": "CGI art. 1584",
+      "source_url": "https://www.impots.gouv.fr/portail/particulier/achat-dans-lancien",
+      "quote": "une taxe additionnelle perçue au profit des communes de 1,20 %",
+      "verified_on": "2026-12-14"
+    },
+    "dmto_frais_assiette": {
+      "value": 2.37,
+      "status": "verified",
+      "reference": "CGI art. 1647",
+      "source_url": "https://www.impots.gouv.fr/portail/particulier/achat-dans-lancien",
+      "quote": "2,37 % du montant du droit départemental",
+      "verified_on": "2026-12-14"
+    },
+    "dmto_neuf_taux": {
+      "value": 0.71,
+      "status": "verified",
+      "reference": "Taxe de publicité foncière, taux réduit (VEFA)",
+      "source_url": "https://www.impots.gouv.fr/particulier/achat-dans-le-neuf",
+      "quote": "Les droits de mutation au taux réduit de 0,71 %",
+      "verified_on": "2026-12-14"
+    },
+    "csi_taux": {
+      "value": 0.1,
+      "status": "verified",
+      "reference": "Contribution de sécurité immobilière, CGI art. 879",
+      "source_url": "https://www.impots.gouv.fr/particulier/achat-dans-le-neuf",
+      "quote": "contribution de sécurité immobilière au taux de 0,1 %",
+      "verified_on": "2026-12-14"
+    },
+    "csi_minimum": {
+      "value": 15,
+      "status": "unverified",
+      "reference": "CGI art. 881 K (not read)",
+      "source_url": "",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "note": "Not found on an official page on 2026-12-14. Search results from non-official sites give 15 €; their URLs were not recorded."
+    },
+    "emoluments_tranches": {
+      "value": [
+        {
+          "jusqu_a": 6500,
+          "taux": 3.87
+        },
+        {
+          "jusqu_a": 17000,
+          "taux": 1.596
+        },
+        {
+          "jusqu_a": 60000,
+          "taux": 1.064
+        },
+        {
+          "jusqu_a": null,
+          "taux": 0.799
+        }
+      ],
+      "status": "secondary",
+      "reference": "Code de commerce art. A444-91; tariff renewed by the arrêté of 25/02/2026, applicable 1/03/2026 → 29/02/2028 (search snippet only)",
+      "source_url": "https://www.weblex.fr/chiffres-cles/tarifs-des-notaires-actes-relatifs-a-la-propriete-et-la-mutation-de-propriete-2026",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "valid_until": "2028-02-29",
+      "note": "Weblex table read through a summarizing fetch, not verbatim: 0–6 500 € 3,870 %; 6 500–17 000 € 1,596 %; 17 000–60 000 € 1,064 %; above 60 000 € 0,799 %. valid_until comes from the search snippet."
+    },
+    "tva": {
+      "value": 20,
+      "status": "memory",
+      "reference": "CGI art. 278 (standard VAT rate), applied to notary émoluments",
+      "source_url": "",
+      "quote": "",
+      "verified_on": "2026-12-14",
+      "note": "Not searched."
+    },
+    "lemoine_sans_questionnaire": {
+      "value": {
+        "part_assuree_max_eur": 200000,
+        "fin_pret_avant_age": 60
+      },
+      "status": "verified",
+      "reference": "Loi n° 2022-270 du 28 février 2022 (Lemoine; number from search snippets, Légifrance 403)",
+      "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1671",
+      "quote": "Crédit de 200 000 € ou moins par assuré et à rembourser avant 60 ans [...] L'assureur a interdiction de vous faire remplir un questionnaire de santé.",
+      "verified_on": "2026-12-14",
+      "note": "Informational, not used in a calculation. The same page: « votre droit à résilier le contrat d'assurance emprunteur à tout moment ». Page checked by service-public on 2025-05-20."
+    }
+  }
+}
