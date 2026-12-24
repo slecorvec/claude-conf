@@ -39,6 +39,7 @@ import line or link behind: remove it by hand.
 | `skills/grilling/` | `/grilling`: stress-test a plan, one question at a time |
 | `skills/evolve/` | End of task: turn the session's frictions into config diffs (this repository, or a patch for claude-conf) |
 | `skills/oss-baseline/` | Audit a public repository against the baseline (CI, CodeQL, Scorecard, Dependabot, settings, release model) and add what is missing from `templates/` |
+| `skills/repo-audit/` | `/repo-audit [path]`: audit the standing code, not a diff (bugs, security, docs drift, dead code), findings verified then picked by the owner |
 | `skills/maison/` | `/maison`: French house valuation from DVF sales + pre-purchase audit (scripted, public open data) |
 | `skills/pret-immo/` | `/pret-immo`: French home-loan calculator (payment, TAEG vs usury, HCSF debt ratio, notary fees), every rule sourced in `rules.json` |
 | `test/install.sh` | Tests `install.sh` in a throwaway directory (CI job `Install`): `sh test/install.sh` |
