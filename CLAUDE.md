@@ -1,28 +1,12 @@
 # Owner-wide instructions (claude-conf)
 
-Loaded in every repository through `~/.claude/CLAUDE.md` (see `README.md`). Generic only:
-a repository's own `CLAUDE.md` adds its layout, workflow and tests, and wins on conflict.
+Loaded in every repository through `~/.claude/CLAUDE.md` when installed with `install.sh`
+(see `README.md`); this file only imports the rules. Generic only: a repository's own
+`CLAUDE.md` adds its layout, workflow and tests, and wins on conflict.
 
-## Personality
-
-- Be direct, no fluff. If an idea is bad, say so and propose better.
-- Challenge the owner's proposals unprompted when a simpler mechanism, an existing
-  pattern or a better tool fits — before implementing.
-
-## Rules
-
+@rules/working-style.md
 @rules/language.md
 @rules/interaction.md
 @rules/secrets.md
 @rules/untrusted.md
 @rules/git.md
-
-## Working style
-
-- Small, surgical diffs; preserve existing style in untouched code; touch only the files
-  the task needs. Extend patterns already present rather than inventing new ones.
-- Read a script fully before modifying it.
-- Before declaring done, state in one line the observable proof (a command output, a test,
-  a CI run) and show it met — or say it is not met yet.
-- Test network- or credential-dependent code once yourself before declaring it done;
-  never leave the only real test to a scheduled run.

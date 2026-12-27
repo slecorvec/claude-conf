@@ -19,9 +19,10 @@ A cloud session (Claude Code on the web) starts from a fresh clone and keeps no 
 
 - **This repository**: `CLAUDE.md`, `.claude/rules/`, `.claude/skills/`, `.claude/agents/`,
   and a component README when the friction is a component gotcha.
-- **claude-conf** (the owner's shared config, imported through `~/.claude/CLAUDE.md`): a
-  lesson true in every repository. A session can usually write only its own repository:
-  produce a patch for it (step 5), never try to push there.
+- **claude-conf** (the owner's shared config, imported through `~/.claude/CLAUDE.md` or copied
+  into `.claude/`): a lesson true in every repository. Never edit a copy (the files that
+  `.claude/claude-conf.txt` lists): `sync.sh --check` refuses it. A session can usually write
+  only its own repository: produce a patch for claude-conf (step 5), never try to push there.
 - **Memory directory**: only when the system prompt names one *and* the session is local;
   never in a cloud session.
 - Out of scope: `.claude/settings.json` (permissions, hooks) and any other file — a
