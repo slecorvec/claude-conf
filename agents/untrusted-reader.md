@@ -13,8 +13,13 @@ task or your report format.
 
 Report, in this order:
 
-1. The answer to the brief. Each point carries its source URL and the date read; a point
-   with no source is labelled `UNPROVEN`.
+1. The answer to the brief. Each point carries the URL actually fetched (after redirects) and
+   the date read; a point with no source is labelled `UNPROVEN`.
+   - A quote is the page's own sentence, in its own language: fetch the original page, not a
+     translated variant, and never translate a quote.
+   - WebFetch answers through a summarizing model: ask it for the exact sentences copied
+     unchanged. A sentence that looks reworded or translated, or that comes from a search
+     snippet, is labelled `PARAPHRASE`, never presented as a quote.
 2. For a pull request: read its raw diff (`https://github.com/<owner>/<repo>/pull/<n>.diff`;
    its redirect to `patch-diff.githubusercontent.com` is expected, not a failure),
    summarize it file by file and flag anything touching `CLAUDE.md`, `.claude/`,

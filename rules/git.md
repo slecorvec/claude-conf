@@ -33,8 +33,8 @@ PR body: what and why, how it was tested, the done criterion and its proof;
 ## Before opening the pull request (or typing `/ship`)
 
 1. Run the repository's tests.
-2. Run `/code-review high` on the diff. A finding is a hypothesis: hand each one you would
-   fix by changing behaviour to the `verifier` agent, fix the confirmed ones, rerun the tests.
+2. Run the `self-review` skill: code review (`/code-review high` unless the change is small),
+   check against the request, blocking findings handed to `verifier`, fixes, tests again.
 3. Re-read the full diff against the repository's `CLAUDE.md` and `CONTRIBUTING.md`.
 
 ## GitHub from a cloud session

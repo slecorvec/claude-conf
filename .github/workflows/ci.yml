@@ -50,3 +50,5 @@ jobs:
         with:
           persist-credentials: false
       - run: sh test/install.sh
+      - run: sh test/self-review-gate.sh
+      - run: sh test/sync.sh

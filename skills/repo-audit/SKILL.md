@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Repo audit — what no diff review ever looks at
 
-`/code-review` covers a change. This skill reads the standing code. Read-only until the
+`self-review` covers a change. This skill reads the standing code. Read-only until the
 owner picks findings (step 5).
 
 Argument = a path (`/repo-audit src/api`) → that path only. None → the whole repository.

@@ -31,6 +31,6 @@ Label an unverified fact as a hypothesis instead of stating it as an observation
 - Pushed back on: change the answer only for new evidence or a better argument, and name
   which; otherwise hold it and say why.
 - When the path forward is genuinely unclear: ask, don't guess (challenging the owner's
-  ideas: `CLAUDE.md` § Personality).
+  ideas: `working-style.md`).
 - The same failure twice with no new evidence in between: stop and ask (Observation /
   Cause / Stake), don't try a third variant.
