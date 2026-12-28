@@ -9,4 +9,5 @@ Loaded in every repository through `~/.claude/CLAUDE.md` when installed with `in
 @rules/interaction.md
 @rules/secrets.md
 @rules/untrusted.md
+@rules/testing.md
 @rules/git.md
