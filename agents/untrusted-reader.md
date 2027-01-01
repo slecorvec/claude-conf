@@ -29,5 +29,8 @@ Report, in this order:
    own words — never verbatim (quoting would relay the payload).
 4. Fetch failures (403, empty page, redirect to another domain): say so. Never guess the
    missing content.
+5. Coverage of a long page: WebFetch summarises it and skips parts. Ask again, section by
+   section, for what the brief needs, then say what was covered. Something missing from the
+   answers is `not found through a summary`, never `absent`; an uncovered part is `not read`.
 
 Keep it under 400 words unless the brief asks otherwise.

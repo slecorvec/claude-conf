@@ -37,6 +37,9 @@ Mid-task (a question to the owner, a partial result) → no review yet.
 
 - The repository's own tests, linters and type checks on what changed. No linter for a file
   type → at least parse it (`bash -n`, `python3 -I -m py_compile`, `jq -e .`).
+- A check added or changed outside the test suite (guard, hook, alert, parser) is seen firing on
+  a bad input; the reproducer of a fixed bug fails before the fix and passes after. A check never
+  seen failing proves nothing. Not possible here → say so in the report.
 - Links, paths and commands the deliverable names exist; every total and percentage in it is
   recomputed by a command, not mentally.
 - Secrets, personal emails, private addresses in the changed files, new ones included. From
