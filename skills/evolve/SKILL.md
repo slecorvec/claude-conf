@@ -63,6 +63,22 @@ Report the count dropped, not the list.
 | Preference or convention true in every repository        | claude-conf (`CLAUDE.md` or `rules/`)    |
 | Generic procedure or agent                               | claude-conf `skills/` or `agents/`       |
 
+**When the rule must be in context** decides its form, first match wins:
+
+1. Breaking it cannot be undone, or locks someone out → always loaded, in one line: `CLAUDE.md`,
+   or a rule without `paths:` (in claude-conf, always a rule: copies do not receive its
+   `CLAUDE.md`). Its steps go in a skill. Stays even when a hook or a habit already covers it.
+2. Fully enforced by a hook, or respected without being told → nowhere. To know: the same
+   prompts with and without the line, several runs each, in nested sessions limited to reading
+   (`claude -p --tools "Read,Glob,Grep,Skill"`), with a prompt known to fail as a control. They
+   show what the model says it would do, not what it does.
+3. Useful at one moment (deployment, release, import) → a skill whose description names that
+   moment.
+4. Tied to a type of file → a rule with `paths:`. It loaded when the Read tool opened a matching
+   file, not on `cat` or a search (Claude Code 2.1.358, one run per case, 2027-01-01): never the
+   only place of a rule that commands can break.
+5. Everything else that always applies (tone, language, delegation) → always loaded, as in 1.
+
 While routing, flag:
 
 - **Duplication** — the entry exists in this repository *and* in claude-conf: keep the
